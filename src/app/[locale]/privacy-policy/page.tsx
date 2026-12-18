@@ -54,6 +54,13 @@ function PrivacyContent() {
         <p className="text-sm mb-10" style={{ color: 'var(--text-muted)' }}>{t('lastUpdated')}</p>
         <div className="w-12 h-0.5 mb-10" style={{ background: 'var(--accent)' }} />
 
+        <p className="mb-8 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          {locale === 'en'
+            ? 'With your permission, this site uses Google Analytics 4 to measure visits and page use. Google may set analytics cookies. You can decline or withdraw at any time in '
+            : '经你同意后，本站使用 Google Analytics 4 统计访问及页面使用情况。Google 可能设置统计 Cookie。你可随时在'}
+          <a className="underline" href={locale === 'en' ? '/en/cookie-settings' : '/cookie-settings'}>{locale === 'en' ? 'Cookie settings' : 'Cookie 设置'}</a>
+          {locale === 'en' ? '. The guide works without analytics.' : '中拒绝或撤回；这不影响浏览指南。'}
+        </p>
         <div className="space-y-8">
           {sections.map((section, i) => (
             <div key={i}>

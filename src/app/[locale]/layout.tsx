@@ -1,3 +1,4 @@
+import SaintNaumAnalytics from '@/components/SaintNaumAnalytics';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -85,6 +86,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen">
         <NextIntlClientProvider messages={messages}>
           {children}
+          <SaintNaumAnalytics locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

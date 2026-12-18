@@ -1,5 +1,7 @@
 'use client';
 
+import { readAnalyticsChoice, saveAnalyticsChoice } from '@/components/SaintNaumAnalytics';
+
 import { useTranslations, useLocale } from 'next-intl';
 import { useState, useEffect } from 'react';
 
@@ -44,6 +46,7 @@ function CookieToggle({
         onClick={locked ? undefined : onToggle}
         className={`cookie-toggle flex-shrink-0 ${enabled ? 'active' : ''} ${locked ? 'opacity-60 cursor-not-allowed' : ''}`}
         aria-label={locale === 'zh' ? `切换${label}` : `Toggle ${label}`}
+        aria-pressed={enabled}
         disabled={locked}
       />
     </div>
@@ -64,7 +67,7 @@ export default function CookieSettingsClient() {
   useEffect(() => {
     try {
       const prefs = JSON.parse(localStorage.getItem('cookiePrefs') || '{}');
-      if (prefs.analytics) setAnalytics(true);
+      setAnalytics(readAnalyticsChoice() === 'allow');
       if (prefs.preferences) setPreferences(true);
       if (prefs.marketing) setMarketing(true);
     } catch {}
@@ -72,6 +75,7 @@ export default function CookieSettingsClient() {
 
   function handleSave() {
     localStorage.setItem('cookiePrefs', JSON.stringify({ analytics, preferences, marketing }));
+    saveAnalyticsChoice(analytics);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -81,6 +85,7 @@ export default function CookieSettingsClient() {
     setPreferences(false);
     setMarketing(false);
     localStorage.setItem('cookiePrefs', JSON.stringify({ analytics: false, preferences: false, marketing: false }));
+    saveAnalyticsChoice(false);
     setSaved(true);
     setTimeout(() => setSaved(false), 2000);
   }
@@ -117,7 +122,7 @@ export default function CookieSettingsClient() {
           />
           <CookieToggle
             label={t('analytics.title')}
-            description={t('analytics.description')}
+            description={locale === 'en' ? 'Google Analytics counts visits and page use only if you allow it. Switch this off and save, or reject all, to withdraw.' : '只有经你允许，Google Analytics 才会统计访问次数及页面使用情况。关闭此项并保存，或选择全部拒绝，即可撤回。'}
             enabled={analytics}
             onToggle={() => setAnalytics(!analytics)}
           />
