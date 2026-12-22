@@ -61,6 +61,7 @@ function PrivacyContent() {
           <a className="underline" href={locale === 'en' ? '/en/cookie-settings' : '/cookie-settings'}>{locale === 'en' ? 'Cookie settings' : 'Cookie 设置'}</a>
           {locale === 'en' ? '. The guide works without analytics.' : '中拒绝或撤回；这不影响浏览指南。'}
         </p>
+        {locale === 'en' && <p className="mb-8 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>If you follow an affiliate link to Viator, Viator and its partners may collect information and use cookies under their own privacy policies. The link contains a campaign identifier, and this site may earn a commission on a qualifying booking.</p>}
         <div className="space-y-8">
           {sections.map((section, i) => (
             <div key={i}>
