@@ -1,10 +1,11 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 export default function TransportSection() {
   const t = useTranslations('transport');
+  const locale = useLocale();
 
   const transportOptions = [
     {
@@ -106,6 +107,15 @@ export default function TransportSection() {
             />
           ))}
         </div>
+
+        {locale === 'en' && (
+          <aside className="mt-8 rounded-xl p-5 sm:p-6" style={{ background: 'var(--bg-tertiary)', border: '1px solid var(--border-color)' }} aria-labelledby="cruise-heading">
+            <h3 id="cruise-heading" className="font-semibold text-xl" style={{ color: 'var(--text-primary)' }}>Optional shared cruise from Ohrid</h3>
+            <p className="mt-2 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>This boat trip departs from Ohrid’s main port and includes about three hours at St. Naum, plus a short stop at the Bay of Bones. Monastery admission is not included; explore independently or arrange a guide separately. Check the provider’s current itinerary and availability.</p>
+            <p className="mt-3 text-sm" style={{ color: 'var(--text-secondary)' }}>Affiliate link: we may earn a commission if you book, at no extra cost to you.</p>
+            <a href="https://www.viator.com/tours/Ohrid/Cruise-to-St-Naum-monastery/d28588-200193P3?pid=P00339361&amp;mcid=42383&amp;medium=link&amp;campaign=saintnaum" target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex min-h-12 w-full sm:w-auto items-center justify-center rounded-lg bg-blue-800 px-6 py-3 text-center font-semibold text-white hover:bg-blue-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800">View cruise on Viator</a>
+          </aside>
+        )}
 
         {/* Additional routes */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
